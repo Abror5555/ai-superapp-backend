@@ -1,0 +1,8 @@
+<h2>Welcome Home</h2>
+{% if user.is_authenticated %}
+    <p>Salom, {{ user.username }}! <a href="{% url 'profile' %}">Profile</a> | <a href="{% url 'account_logout' %}">Logout</a></p>
+{% else %}
+    <p>Iltimos, <a href="{% url 'account_login' %}">Login</a> qiling.</p>
+{% endif %}
+
+{% block content %} {% endblock %}
